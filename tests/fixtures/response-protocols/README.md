@@ -6,6 +6,11 @@ checks, not experimental validation of a biological response threshold.
 
 ## Contents
 
+- `fiji-step4-whole-trace.json` was exported through the Step 4 browser's
+  Groovy protocol exchange in [Fiji commit 27f2253](https://github.com/samgillman/fiji-calcium-plugin/tree/27f2253daec0b1bd7687fcb5eaaef3a069c8ba1d).
+  It uses engine 2.1.0, two consecutive samples, a capsaicin stimulus and an
+  ionomycin control. For Field-B the capsaicin scoring window starts at 5.5 s.
+
 - `golden-protocol.json`: portable schema 2, engine 2.0.0, with a primary
   capsaicin window and a generically named ionomycin control.
 - `golden-traces.csv`: fixed-reference fractional traces sampled every 0.5 s.

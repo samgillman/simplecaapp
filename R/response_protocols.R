@@ -311,6 +311,9 @@ responder_import_protocol <- function(json_or_file) {
   if (payload$schema_version == 2L) {
     metadata <- c(name = "Protocol_name", engine_version = "Engine_version",
                   validation_status = "Validation_status", signal_reference = "Signal_reference")
+    # Fiji Step 4 also writes the chosen estimator at the top of an exported
+    # file. Check that copy before scoring; older exports only have the windows.
+    if (!is.null(payload[["sd_estimator"]])) metadata["sd_estimator"] <- "SD_estimator"
     for (key in names(metadata)) {
       if (!is.character(payload[[key]]) || length(payload[[key]]) != 1L ||
           is.na(payload[[key]]) || any(protocol[[metadata[[key]]]] != payload[[key]]))

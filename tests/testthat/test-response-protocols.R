@@ -376,6 +376,31 @@ test_that("empty registrations and invalid clocks are explicit rather than fabri
 
 larger_noise <- "larger_of_baseline_sd_and_trace_noise"
 
+test_that("Fiji's exported estimator must agree with every scoring window", {
+  path <- testthat::test_path("..", "fixtures", "response-protocols", "fiji-step4-whole-trace.json")
+  payload <- jsonlite::fromJSON(path, simplifyVector = FALSE)
+  encode <- function(x) as.character(jsonlite::toJSON(x, auto_unbox = TRUE, null = "null", digits = NA))
+  for (estimator in c(larger_noise, "sample_sd")) {
+    engine <- if (estimator == larger_noise) "2.1.0" else "2.0.0"
+    payload$engine_version <- engine
+    for (i in seq_along(payload$windows)) {
+      payload$windows[[i]]$Engine_version <- engine
+      payload$windows[[i]]$SD_estimator <- estimator
+    }
+    payload$sd_estimator <- estimator
+    recorded <- responder_import_protocol(encode(payload))
+    expect_identical(recorded$SD_estimator, rep(estimator, 2))
+    # The R runner writes the same rule without Fiji's duplicate field.
+    payload$sd_estimator <- NULL
+    expect_identical(responder_protocol_hash(responder_import_protocol(encode(payload))),
+                     responder_protocol_hash(recorded))
+    for (bad in list(setdiff(c(larger_noise, "sample_sd"), estimator), "unknown", 1)) {
+      payload$sd_estimator <- bad
+      expect_error(responder_import_protocol(encode(payload)), "disagree: sd_estimator", fixed = TRUE)
+    }
+  }
+})
+
 test_that("the noise estimator is a named, versioned protocol setting that defaults to the baseline SD", {
   p <- protocol_test_v2()
   expect_equal(responder_engine_version(), "2.1.0")

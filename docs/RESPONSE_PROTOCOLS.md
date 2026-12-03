@@ -21,6 +21,23 @@ this requires three observations; at 10 Hz, eleven. It is a provisional starting
 rule for empirical validation, not an established optimal cutoff for an
 indicator, cell line, or stimulus. Brief real events can fail this duration.
 
+### Importing a Fiji Step 4 protocol
+
+In Fiji, choose **Export protocol** in the Step 4 browser or **Save protocol**
+in the Fiji window. To replay a completed run, use its `protocol.json` for the
+full protocol or `applied_protocol.json` for that recording's resolved timing.
+In SimpleCa, open **Percent Responding → Scoring settings** and select
+**Import response protocol (JSON)**. Check the recording IDs and windows, then
+choose **Apply analysis settings**.
+To compare automatic calls, use the same traces, timestamps and normalization
+baseline in both applications. Fiji review marks are stored separately.
+
+SimpleCa reads engine 2.1.0 protocols with the larger of baseline SD and
+whole-trace noise, and engine 2.0.0 protocols with baseline SD alone. Fiji's
+export repeats the chosen estimator at the top of the file. If that value
+disagrees with a stimulus window, import stops before applying the rule.
+**Export applied protocol (JSON)** writes a file Fiji can load again.
+
 ## Local normalization and threshold
 
 The scorer consumes a fixed-reference fractional trace y = (S - S0) / S0,
